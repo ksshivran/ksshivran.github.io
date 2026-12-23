@@ -21,6 +21,9 @@
   <header class="site-header">
     <div class="wrap">
       <a class="site-name" href="/">{{ site.title }}</a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
+      {% assign current = "" %}{% for item in site.data.nav %}{% if page.url == item.url or page.url contains item.url and item.url != "/" %}{% assign current = item.title %}{% endif %}{% endfor %}
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span class="nav-current">{{ current }}</span><span class="nav-lines"></span></label>
       <nav>
         {% for item in site.data.nav %}
           <a href="{{ item.url }}"{% if page.url == item.url or page.url contains item.url and item.url != "/" %} class="active"{% endif %}>{{ item.title }}</a>

@@ -83,6 +83,7 @@ body.home .site-name { display: none; }
 body.home nav { margin-left: auto; }
 nav a { margin-left: 1.3rem; color: var(--muted); font-size: var(--fs-sm); }
 nav a.active, nav a:hover { color: var(--accent); text-decoration: none; }
+.nav-toggle, .nav-burger { display: none; }   /* three-line menu: shown on phones only */
 
 /* ---------- Home page top block ---------- */
 .intro { display: flex; gap: 1.8rem; align-items: center; margin-top: 2.5rem; }
@@ -132,7 +133,20 @@ footer { margin-top: 3.5rem; padding-top: 1rem; padding-bottom: 2.5rem; border-t
 
 @media (max-width: 600px) {
   .intro { flex-direction: column; text-align: center; }
-  nav a { margin: 0 .8rem 0 0; }
+    /* three-line menu on phones */
+  .nav-toggle { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .nav-burger { display: flex; align-items: center; gap: .7rem; margin-left: auto; padding: .7rem .2rem; cursor: pointer; }
+  .nav-current { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); }
+  .nav-lines, .nav-lines::before, .nav-lines::after {
+    display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; position: relative; content: ""; }
+  .nav-lines::before { position: absolute; top: -7px; }
+  .nav-lines::after  { position: absolute; top: 7px; }
+  .nav-toggle:focus-visible + .nav-burger { outline: 2px solid var(--accent); }
+  nav { display: none; position: absolute; top: 100%; right: 1.25rem; min-width: 11rem;
+        flex-direction: column; background: var(--bg); border: 1px solid var(--border);
+        border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.12); padding: .3rem 0; }
+  .nav-toggle:checked ~ nav { display: flex; }
+  nav a { margin: 0; padding: .6rem 1rem; font-size: var(--fs-base); }
   :root { --fs-h1: 1.4rem; --fs-h2: 1.12rem; }
   .pub-thumb { flex-basis: 88px; height: 64px; }
   .theme { gap: .9rem; align-items: flex-start; }                   /* keep the picture at the side on phones too */
